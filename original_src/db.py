@@ -119,16 +119,22 @@ def updateCopies(bookID_bibID):
 
         books_failed_to_update = []
         for book_ID, bib in bookID_bibID:  # for item in <expression>:
+            # if book_ID < 111:
+            #     continue
             try:
                 sqlite_delete_query = "DELETE FROM BookCopy WHERE bookID = ?"
                 cursor.execute(sqlite_delete_query, (book_ID, ))
                 copies = get_info(bib, get_book_info=False)
-                # print(f'****copies****{copies}**********')
-                insertCopies(book_ID, copies, cursor)
-                sqliteConnection.commit()
-                print(
+                if not isinstance(copies, str):
+                    # print(f'****copies****{copies}**********')
+                    insertCopies(book_ID, copies, cursor)
+                    print(
                     f'*************{book_ID} is updated successfully*************'
-                )
+                    )
+                else:
+                    print(f'!!!!!!!!!!!{book_ID} cannot be updated.!!!!!!!!!!!!!!!!!!!')
+                sqliteConnection.commit()
+                
             except sqlite3.Error as error:
                 print(
                     f'***************Failed to update {book_ID}/{bib}, {error}********************'

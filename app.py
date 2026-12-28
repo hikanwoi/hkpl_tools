@@ -21,7 +21,13 @@ CORS(app, resources={r'/api/*': {'origins': ['http://localhost:5173', 'http://19
 
 libraries = get_list_of_libraries()
 # add attr "fav" to lib1, lib2
-fav_libraries = ['Quarry Bay', 'Sham Shui Po', 'Po On Road']
+# fav_libraries = ['Quarry Bay', 'Sham Shui Po', 'Po On Road']
+fav_libraries = [
+    'Sai Wan Ho',
+    'Quarry Bay',
+    # 'Sham Shui Po',
+    # 'Po On Road'
+    ]
 for lib in libraries:
     if lib['englishName'] in fav_libraries:
         lib['fav'] = 1
@@ -93,7 +99,7 @@ def home():
                 'btnUpdateAll' in request.form or 'btnUpdateCurrent' in request.form
             ):  # update
                 if 'btnUpdateAll' in request.form:
-                    # books_failed_to_update = update_all_copies()
+                    books_failed_to_update = update_all_copies()
                     pass
                 else:  # btnUpdateCurrent
                     library = request.form['library']

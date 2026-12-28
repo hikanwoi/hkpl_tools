@@ -29,6 +29,7 @@ def get_info(bib, get_book_info=True):
         response = urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent': 'Mozilla/5.0'}))
     except urllib.request.HTTPError as e:
         print(e)
+        print(f'Error. "{url}" cannot be reached. Check hkpl web or bib exist.')
         return f'Error. "{url}" cannot be reached. Check hkpl web or bib exist.'
 
     htmlbytes = response.read()
